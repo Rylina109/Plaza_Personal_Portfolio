@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karyl | Graphic Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    let t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <a href="#home" class="logo"><img src="logo.png" alt="Karyl logo"></a>
+    <nav class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">My Skills</a>
+      <a href="#projects">My Projects</a>
+      <a href="#certificate">Certificate</a>
+    </nav>
+    <button class="theme-toggle">Dark mode</button>
+    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div>
+        <span class="badge">Graphic Designer</span>
+        <h1>Hi, I'm <span class="name">Karyl!</span></h1>
+        <p>A graphic designer who loves creating creative, meaningful, and visually appealing designs while continuously exploring new ideas and improving my skills.</p>
+        <div class="buttons"><a href="#projects" class="btn">View my projects</a><a href="#contact" class="btn">Contact me</a></div>
+      </div>
+      <div class="hero-photo"><img src="photo.jpeg" alt="Portrait of Karyl"></div>
+    </section>
+
+    <section class="box" id="about">
+      <h2>About me</h2>
+      <p class="intro">I’m a graphic designer, and my work includes logo design, layout design, and website design.</p>
+      <div class="do-grid">
+        <div class="do-card"><span aria-hidden="true">✒️</span><h3>Logo Design</h3><p>Simple marks that give a brand its own identity.</p></div>
+        <div class="do-card"><span aria-hidden="true">🖥️</span><h3>Website Design</h3><p>Clean, friendly screens designed for website.</p></div>
+        <div class="do-card"><span aria-hidden="true">📐</span><h3>Layout Design</h3><p>Organized visuals that are easy to read.</p></div>
+      </div>
+      <div class="about-grid">
+        <div>
+          <h3>Background Education</h3>
+          <ul class="timeline">
+          <li><strong>Elementary School (2011-2016)</strong><span>Obrero Elementary School</span></li>
+          <li><strong>Junior High School (2016-2020)</strong><span>Agusan National High School</span></li>
+          <li><strong>Senior High School (2020-2022)</strong><span>Agusan National High School</span></li>
+          <li><strong>College (2022-2026)</strong><span>Caraga State University</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Hobbies</h3>
+          <ul class="chips"><li><span aria-hidden="true">📚</span> Learning new things</li><li><span aria-hidden="true">🎬</span> Watching movies</li><li><span aria-hidden="true">🎧</span> Listening to music</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="box" id="skills">
+      <h2>My Skills</h2>
+      <div class="skill"><span>Figma</span><div class="bar"><i style="--level:90%"></i></div><span>90%</span></div>
+      <div class="skill"><span>Layout Design</span><div class="bar"><i style="--level:80%"></i></div><span>80%</span></div>
+      <div class="skill"><span>Logo Design</span><div class="bar"><i style="--level:75%"></i></div><span>75%</span></div>
+      <div class="skill"><span>Canva</span><div class="bar"><i style="--level:70%"></i></div><span>70%</span></div>
+      <h3>Strengths</h3>
+      <ul class="chips"><li>Creativity</li><li>Adaptability</li><li>Initiative</li><li>Time Management</li></ul>
+    </section>
+
+    <section class="box" id="projects">
+      <h2>My Projects</h2>
+      <div class="grid">
+      <article class="item project" data-category="website">
+        <a class="thumb" href="https://www.figma.com/design/Bfs47jb8YPfTCgFXD67nsZ/DESKTOP?node-id=0-1&t=wg1a2pVWjviPf8k4-1" target="_blank" rel="noopener"><img src="BitterSweet.png" alt="BitterSweet Cafe website"></a>
+        <h3>BitterSweet Cafe</h3><p>Website design for a cafe.</p>
+      </article>
+      <article class="item project" data-category="website">
+        <a class="thumb" href="https://www.figma.com/design/Og0CKKw3UICDy9vgqDNGAv/RentEase-Desktop?node-id=0-1&t=DtvXH3fa1alc6eKZ-1" target="_blank" rel="noopener"><img src="RentEase.png" alt="RentEase website"></a>
+        <h3>RentEase</h3><p>Website design for a rental platform.</p>
+      </article>
+      <article class="item project" data-category="logo">
+        <div class="thumb"><img class="zoom contain" src="logo1.png" alt="Sweet Potato logo"></div>
+        <h3>Sweet Potato</h3><p>A logo design for Sweet Potato business.</p>
+      </article>
+      <article class="item project" data-category="logo">
+        <div class="thumb"><img class="zoom contain" src="logo2.png" alt="BitterSweet Cafe logo"></div>
+        <h3>BitterSweet Cafe</h3><p>A logo design for ordering food.</p>
+      </article>
+      </div>
+    </section>
+
+    <section class="box" id="certificate">
+      <h2>Certificate</h2>
+      <div class="grid">
+      <article class="item">
+        <div class="thumb"><img class="zoom" src="html.jpg" alt="HTML certificate"></div>
+        <h3>Introduction to HTML</h3><p>Karyl Rewina P. Plaza</p>
+      </article>
+      <article class="item">
+        <div class="thumb"><img class="zoom" src="css.jpg" alt="CSS certificate"></div>
+        <h3>Introduction to CSS</h3><p>Karyl Rewina P. Plaza</p>
+      </article>
+      <article class="item">
+        <div class="thumb"><img class="zoom" src="javascript.jpg" alt="JavaScript certificate"></div>
+        <h3>Introduction to JavaScript</h3><p>Karyl Rewina P. Plaza</p>
+      </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-info">
+        <h2>Contact Me</h2>
+        <p>Have a design project in mind? Send me a message.</p>
+        <h3>Email</h3><a href="mailto:karylrewinaplaza4@gmail.com">karylrewinaplaza4@gmail.com</a>
+        <h3>Phone</h3><a href="tel:+639771378379">09771378379</a>
+        <h3>Facebook</h3><a href="https://www.facebook.com/karylrewina.plaza" target="_blank" rel="noopener">karylrewina plaza</a>
+        <h3>Location</h3><span>Butuan City, Philippines</span>
+      </div>
+      <form class="contact-form" action="https://formsubmit.co/yourname@example.com" method="POST">
+        <label>Name <input type="text" name="name" required></label>
+        <label>Email <input type="email" name="email" required></label>
+        <label>Message <textarea name="message" rows="6" required></textarea></label>
+        <input type="hidden" name="_subject" value="New message from my portfolio">
+        <button type="submit" class="btn">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">&copy; 2026 Karyl. All rights reserved.</footer>
+  <div class="lightbox" id="lightbox"><img alt="Enlarged image"></div>
+  <script src="script.js"></script>
+</body>
+</html>
