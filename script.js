@@ -1,14 +1,3 @@
-// Dark and light mode
-const root = document.documentElement;
-const themeBtn = document.querySelector(".theme-toggle");
-const label = () => themeBtn.textContent = root.dataset.theme === "dark" ? "Light mode" : "Dark mode";
-themeBtn.addEventListener("click", () => {
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-  label();
-});
-label();
-
 // Mobile menu
 const toggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav-links");
@@ -45,10 +34,23 @@ filters.forEach((btn) => btn.addEventListener("click", () => {
     p.classList.toggle("hide", p.dataset.category !== btn.dataset.filter));
 }));
 
-// Click a logo or certificate to enlarge, click again to close
+// Enlarge logos and certificates; certificates can be browsed in the lightbox
 const lightbox = document.getElementById("lightbox");
+const lightboxImage = lightbox.querySelector("img");
+const closeButton = lightbox.querySelector(".lightbox-close");
+
 document.querySelectorAll(".zoom").forEach((img) => img.addEventListener("click", () => {
-  lightbox.querySelector("img").src = img.src;
+  lightboxImage.src = img.src;
+  lightboxImage.alt = img.alt;
   lightbox.classList.add("show");
 }));
-lightbox.addEventListener("click", () => lightbox.classList.remove("show"));
+
+const closeLightbox = () => lightbox.classList.remove("show");
+closeButton.addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+document.addEventListener("keydown", (event) => {
+  if (!lightbox.classList.contains("show")) return;
+  if (event.key === "Escape") closeLightbox();
+});

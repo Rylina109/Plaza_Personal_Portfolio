@@ -12,22 +12,6 @@
   color-scheme:light
 }
 
-/* Dark mode: same sage and brown family */
-:root[
-  data-theme="dark"
-  ]{
-    --page:#151b13;
-    --surface:#222b1f;
-    --ink:#e8efe5;
-    --heading:#e8efe5;
-    --accent:#a8c69f;
-    --on-accent:#1f2a1c;
-    color-scheme:dark
-  }
-
-:root[data-theme="dark"] .hero .name {
-  color: #9bb78f;
-}
 *{margin:0;
   padding:0;
   box-sizing:border-box
@@ -70,7 +54,7 @@ h3{
   align-items:center;
   gap:20px;
   padding:10px 6%;
-  background:var(--surface)
+  background:var(--brown);
 }
 
 .logo{
@@ -88,7 +72,7 @@ h3{
 }
 
 .nav-links a{
-  color:var(--ink);
+  color:white;
   text-decoration:none;
   font-size:.9rem;
   font-weight:500;
@@ -101,7 +85,7 @@ h3{
   color:#1f2a1c
 }
 
-.theme-toggle,.menu-toggle{
+.menu-toggle{
   background:var(--surface);
   color:var(--ink);
   border:2px solid var(--card);
@@ -116,11 +100,10 @@ h3{
 }
 
 .box{
-  width:88%;
-  max-width:1000px;
+  width:100%;
   margin:0 auto 28px;
   background:var(--surface);
-  border-radius:22px;
+  border-radius:0;
   padding:36px 5%
 }
 
@@ -363,12 +346,36 @@ h3{
   max-width:100%;
   max-height:100%;
   background:#fff;
-  border-radius:8px
+  border-radius:8px;
+  cursor:default
+}
+
+.lightbox button{
+  position:absolute;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-radius:10px;
+  background:var(--surface);
+  color:var(--ink);
+  font:500 1rem var(--body);
+  cursor:pointer
+}
+
+.lightbox .lightbox-close{
+  top:18px;
+  right:18px;
+  width:44px;
+  height:44px;
+  font-size:2rem;
+  line-height:1
 }
 
 .footer{
   text-align:center;
-  background:var(--surface);
+  background:var(--brown);
+  color:var(--on-accent);
   font-size:.8rem;
   padding:18px
 }
@@ -424,16 +431,6 @@ h3{
   background:var(--card)
 }
 
-/*boxes */
-.box{
-  width:calc(100% - 64px);
-  max-width:none
-}
-@media (max-width:600px)
-{
-  .box{width:calc(100% - 24px)}
-}
-
 /* Hero*/
 .hero{
   width:calc(100% - 64px);
@@ -487,32 +484,28 @@ h3{
   color:var(--ink);
   overflow-wrap:anywhere
 }
-.contact-form{
+.contact-visual{
   display:flex;
   flex-direction:column;
-  gap:14px
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  min-height:340px;
+  padding:32px;
+  text-align:center
 }
-.contact-form label{
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-  font-weight:600;
-  font-size:.9rem
+.contact-visual img{
+  width:clamp(140px,20vw,210px);
+  max-height:220px;
+  object-fit:contain
 }
-.contact-form input,.contact-form textarea{
-  font:400 .95rem var(--body);
-  padding:12px 14px;
-  border:2px solid var(--card);
-  border-radius:12px;
-  background:var(--surface);
-  color:var(--ink);
-  resize:vertical
+.contact-visual h3{
+  max-width:360px;
+  margin:0;
+  font-size:1.5rem
 }
-.contact-form .btn{
-  border:0;
-  cursor:pointer;
-  align-self:flex-start;
-  font-size:1rem
+.contact-visual p{
+  max-width:360px
 }
 @media (max-width:800px){
   .contact{grid-template-columns:1fr;gap:28px}
@@ -523,34 +516,6 @@ h3{
   font-size:1.1rem;
   max-width:620px;
   margin-bottom:24px
-}
-.do-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:18px;
-  margin-bottom:36px
-}
-.do-card{
-  background:var(--card);
-  color:#1f2a1c;
-  border-radius:18px;
-  padding:22px
-}
-.do-card span{
-  display:inline-grid;
-  place-items:center;
-  width:46px;
-  height:46px;
-  border-radius:50%;
-  background:#fff;
-  font-size:1.3rem;
-  margin-bottom:12px
-}
-.do-card h3{
-  color:#1f2a1c
-}
-.do-card p{
-  font-size:.85rem
 }
 #about .chips{
   flex-direction:column;
