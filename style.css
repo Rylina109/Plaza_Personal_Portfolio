@@ -404,6 +404,9 @@ h3{
 .nav-links.open{
   display:flex
 }
+.nav-links a{
+  color:var(--ink)
+}
 .hero{
   flex-direction:column-reverse;
   text-align:center
