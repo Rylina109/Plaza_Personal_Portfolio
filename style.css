@@ -170,10 +170,51 @@ h3{
   object-position:center 70%
 }
 
-.about-grid{
+.about-layout{
   display:grid;
-  grid-template-columns:1.5fr 1fr;
-  gap:40px
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:40px;
+  align-items:start
+}
+
+.about-details{
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  gap:32px
+}
+
+.services{
+  display:grid;
+  gap:14px
+}
+
+.service-card{
+  display:grid;
+  grid-template-columns:48px 1fr;
+  gap:14px;
+  align-items:start;
+  padding:16px 18px;
+  background:#fff;
+  border:2px solid var(--card);
+  border-radius:14px
+}
+
+.service-card h3{
+  margin-bottom:4px
+}
+
+.service-card p{
+  font-size:.85rem
+}
+
+.service-icon{
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  background:#f1f5ed;
+  border-radius:50%;
+  font-size:1.45rem
 }
 
 .timeline{
@@ -298,6 +339,16 @@ h3{
   font-size:.85rem
 }
 
+.click-image{
+  margin:0 0 8px;
+  font-size:.75rem;
+  font-weight:500
+}
+
+.project-meta{
+  margin-top:10px
+}
+
 .item.hide{
   display:none
 }
@@ -414,7 +465,8 @@ h3{
 .buttons{
   justify-content:center
 }
-.about-grid{
+.about-layout,
+.about-details{
   grid-template-columns:1fr
 }
 .skill{
@@ -483,6 +535,10 @@ h3{
 .contact h3{
   margin:18px 0 0
 }
+.contact h3 span{
+  color:#fff;
+  font-size:1em
+}
 .contact-info a,.contact-info span{
   color:var(--ink);
   overflow-wrap:anywhere
@@ -535,10 +591,34 @@ h3{
   background:var(--card);
   border:0
 }
+#certificate .item{
+  width:100%;
+  min-height:360px;
+  padding:20px
+}
+#certificate .grid{
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr))
+}
+#certificate .thumb{
+  height:220px;
+  aspect-ratio:auto
+}
 #projects .item h3,#projects .item p,#certificate .item h3,#certificate .item p{
   color:#fff
 }
 /* All projects side by side */
 #projects .grid{
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr))
+  grid-template-columns:repeat(3,minmax(0,1fr))
+}
+
+@media (max-width:900px){
+  #projects .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+}
+
+@media (max-width:600px){
+  #projects .grid{
+    grid-template-columns:1fr
+  }
 }
